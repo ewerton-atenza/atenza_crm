@@ -1,0 +1,13 @@
+services:
+  atenza-produtos:
+    image: nginx:alpine
+    container_name: atenza-produtos
+    restart: unless-stopped
+    ports:
+      - "3080:80"
+    command: sh -c "wget -qO /usr/share/nginx/html/index.html 'https://raw.githubusercontent.com/ewerton-atenza/atenza_crm/main/index.html' && nginx -g 'daemon off;'"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
